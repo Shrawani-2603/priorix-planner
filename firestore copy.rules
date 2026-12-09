@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/planner/{documentId} {
+      allow read: if request.auth != null
+                  && request.auth.uid == userId
+                  && documentId == 'data';
+      allow create, update: if request.auth != null
+                            && request.auth.uid == userId
+                            && documentId == 'data'
+                            && request.resource.data.keys().hasAll([
+                              'habits', 'tasks', 'sessions', 'studyByDate',
+                              'weekly', 'goals', 'profile', 'theme', 'schemaVersion'
+                            ]);
+      allow delete: if false;
+    }
+  }
+}

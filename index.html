@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#151A35" />
+  <title>PRIORIX | Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="#" aria-label="PRIORIX"><span class="brand-mark">✦</span><span>PRIORIX<small>PLAN • GROW • ACHIEVE</small></span></a>
+      <p class="eyebrow">YOUR SPACE, EVERYWHERE</p><h1 id="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to securely access your planner across devices.</p>
+      <form id="auth-form" class="auth-form">
+        <label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="auth-password">Password</label><input id="auth-password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters">
+        <button class="primary-btn" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch" id="auth-switch">New to PRIORIX? <button type="button" id="auth-mode">Create account</button></p>
+      <p class="auth-feedback" id="auth-feedback" role="status">Connect your Firebase project to enable cloud access.</p>
+    </div>
+  </section>
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Planora home"><span class="brand-mark">✦</span><span>PRIORIX<small>PLAN • GROW • ACHIEVE</small></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav>
+        <a class="nav-link active" href="#overview" data-page="overview">⌂ <span>Overview</span></a>
+        <a class="nav-link" href="#habits" data-page="habits">♡ <span>Habit tracker</span></a>
+        <a class="nav-link" href="#study" data-page="study">✎ <span>Study planner</span></a>
+        <a class="nav-link" href="#schedule" data-page="schedule">▦ <span>Daily planner</span></a>
+        <a class="nav-link" href="#weekly" data-page="weekly">▤ <span>Weekly planner</span></a>
+        <a class="nav-link" href="#calendar" data-page="calendar">▦ <span>Calendar</span></a>
+        <a class="nav-link" href="#yearly" data-page="yearly">✧ <span>Yearly goals</span></a>
+        <a class="nav-link" href="#progress" data-page="progress">↗ <span>Analytics</span></a>
+        <a class="nav-link" href="#settings" data-page="settings">⚙ <span>Settings</span></a>
+      </nav>
+      <div class="sidebar-note">
+        <span>✧ a gentle reminder</span>
+        <p>You don't have to do it all. Just take the next little step.</p>
+        <div class="note-flower">✿</div>
+      </div>
+      <div class="sidebar-footer">YOUR SPACE TO GROW ♡</div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><p class="eyebrow" id="full-date">YOUR DAY, YOUR PACE</p><h1 id="greeting">Good day, welcome back <span>♡</span></h1></div>
+        <div class="top-actions"><span class="cloud-status" id="cloud-status">Cloud: connecting</span><button class="text-btn" id="logout-btn" type="button">Log out</button><span class="today-pill" id="date-pill">Today</span><button class="avatar" id="profile-shortcut" type="button" title="Open profile settings" aria-label="Open profile settings">✿</button></div>
+      </header>
+
+      <section class="app-page active" id="page-overview" data-view="overview">
+      <section class="welcome-card">
+        <div><p class="eyebrow light">A FRESH PAGE, A FRESH START</p><h2>Make space for<br><em>what matters.</em></h2><p class="welcome-sub">Plan with purpose. Celebrate every little win.</p></div>
+        <div class="welcome-art"><span class="sun">☼</span><span class="flower">✿</span><span class="sparkle">✧</span></div>
+        <div class="quote-line">“Progress, not perfection.”</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Today's summary">
+        <article class="stat-card"><div class="stat-icon peach">♡</div><p>Habits completed</p><strong id="habit-stat">0 / 0</strong><small>little promises kept</small></article>
+        <article class="stat-card"><div class="stat-icon lavender">✎</div><p>Study time</p><strong id="study-stat">0m</strong><small>time invested in you</small></article>
+        <article class="stat-card"><div class="stat-icon sage">✓</div><p>Tasks completed</p><strong id="task-stat">0 / 0</strong><small>one thing at a time</small></article>
+        <article class="stat-card progress-stat"><div class="stat-head"><p>Daily progress</p><span id="progress-number">0%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><small>Every little win matters</small></article>
+      </section>
+        <div class="dashboard-grid">
+          <section class="panel dashboard-panel"><div class="panel-heading"><div><span class="panel-icon">◎</span><div><h3>Today's priorities</h3><p>Your most important tasks at a glance.</p></div></div></div><div id="dashboard-priorities" class="dashboard-priorities"></div></section>
+          <section class="panel dashboard-panel"><div class="panel-heading"><div><span class="panel-icon">↗</span><div><h3>Quick insights</h3><p>A little progress adds up.</p></div></div></div><div id="dashboard-insights" class="dashboard-insights"></div></section>
+        </div>
+        <div class="overview-message"><span>✧</span><div><strong>Your space, your pace.</strong><p>Choose a section from the menu to plan your day, track your habits and celebrate your progress.</p></div></div>
+      </section>
+
+      <section class="app-page" id="page-habits" data-view="habits">
+        <div class="page-intro"><p class="eyebrow">BUILD YOUR ROUTINE</p><h2>Habit tracker</h2><p>Little promises, kept consistently.</p></div>
+        <section class="panel" id="habits">
+          <div class="panel-heading"><div><span class="panel-icon">♡</span><div><h3>Daily habits</h3><p>Build the life you want, one habit at a time.</p></div></div><span class="counter" id="habit-count">0/0</span></div>
+          <div class="habit-list" id="habit-list"></div><div class="streak-summary" id="streak-summary"></div>
+          <form class="inline-form" id="habit-form"><input id="habit-input" maxlength="45" placeholder="Add a new habit..." aria-label="New habit" required><button aria-label="Add habit">＋</button></form>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-study" data-view="study">
+        <div class="page-intro"><p class="eyebrow">INVEST IN YOURSELF</p><h2>Study planner</h2><p>Make focused time count.</p></div>
+        <section class="panel" id="study">
+          <div class="panel-heading"><div><span class="panel-icon lavender-text">✎</span><div><h3>Study corner</h3><p>Show up for your future self.</p></div></div><span class="soft-label">Focus mode</span></div>
+          <div class="study-total"><strong id="study-total">00:00</strong><span>STUDY TIME TODAY</span></div>
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-controls"><button class="primary-btn" id="timer-start">Start focus</button><button class="secondary-btn" id="timer-reset">Reset</button></div>
+          <div class="study-add"><input id="subject-input" placeholder="What are you studying?" aria-label="Study subject"><input id="study-minutes" type="number" min="1" max="1440" value="30" aria-label="Study minutes" title="Minutes"><button type="button" id="add-study">＋ Add session</button></div>
+          <div class="session-list" id="session-list"></div>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-schedule" data-view="schedule">
+        <div class="page-intro"><p class="eyebrow">PLAN WITH PURPOSE</p><h2>Daily planner</h2><p>Organize your day, one task at a time.</p></div>
+        <section class="panel" id="schedule">
+          <div class="panel-heading"><div><span class="panel-icon peach-text">▦</span><div><h3>Today's plan</h3><p>Give your day a little direction.</p></div></div><span class="soft-label">My timeline</span></div>
+          <form class="task-form" id="task-form"><input id="task-time" type="time" aria-label="Task time" value="09:00"><input id="task-input" placeholder="Add something to do..." maxlength="80" required><select id="task-priority" aria-label="Priority"><option value="Gentle">Gentle</option><option value="Important">Important</option><option value="Must do">Must do</option></select><button class="add-task-btn">Add</button></form>
+          <div class="task-list" id="task-list"></div>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-weekly" data-view="weekly">
+        <div class="page-intro"><p class="eyebrow">SEE THE BIGGER PICTURE</p><h2>Weekly planner</h2><p>Turn your priorities into a week that works for you.</p></div>
+        <section class="panel planner-panel">
+          <div class="panel-heading"><div><span class="panel-icon">▤</span><div><h3>Your week at a glance</h3><p>Plan tasks across all seven days.</p></div></div><span class="soft-label" id="weekly-range">This week</span></div>
+          <div class="week-navigation"><button type="button" class="secondary-btn" id="week-prev">← Previous</button><button type="button" class="secondary-btn" id="week-today">This week</button><button type="button" class="secondary-btn" id="week-next">Next →</button></div>
+          <form class="weekly-form" id="weekly-form"><input id="weekly-date" type="date" aria-label="Choose task date" required><input id="weekly-task" maxlength="80" placeholder="Add a task for this week..." required><select id="weekly-priority" aria-label="Task priority"><option>Gentle</option><option>Important</option><option>Must do</option></select><button class="add-task-btn">Add task</button></form>
+          <div class="weekly-list" id="weekly-list"></div>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-calendar" data-view="calendar">
+        <div class="page-intro"><p class="eyebrow">YOUR TIME, VISUALLY</p><h2>Calendar</h2><p>See your tasks and deadlines by date.</p></div>
+        <section class="panel planner-panel"><div class="panel-heading"><div><span class="panel-icon">▦</span><div><h3>Monthly calendar</h3><p>Select a day to see its tasks.</p></div></div><span class="soft-label" id="calendar-month-label">This month</span></div>
+          <div class="calendar-controls"><button class="secondary-btn" type="button" id="calendar-prev">←</button><button class="secondary-btn" type="button" id="calendar-today">Today</button><button class="secondary-btn" type="button" id="calendar-next">→</button></div>
+          <div class="calendar-grid" id="calendar-grid"></div><div class="calendar-selected"><h3 id="calendar-selected-title">Selected day</h3><div id="calendar-day-tasks"></div></div>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-yearly" data-view="yearly">
+        <div class="page-intro"><p class="eyebrow">MAKE THIS YEAR COUNT</p><h2>Yearly goals</h2><p>Big dreams become achievable when you break them into milestones.</p></div>
+        <section class="panel planner-panel">
+          <div class="panel-heading"><div><span class="panel-icon">✧</span><div><h3>Your goals for the year</h3><p>Keep your important goals in one place.</p></div></div><span class="counter" id="goal-count">0 completed</span></div>
+          <form class="goal-form" id="goal-form"><input id="goal-input" maxlength="90" placeholder="What do you want to achieve?" required><input id="goal-year" type="number" min="2026" max="2100" aria-label="Goal year" required><input id="goal-milestone" maxlength="100" placeholder="First milestone (optional)"><button class="add-task-btn">Add goal</button></form>
+          <div class="goal-list" id="goal-list"></div>
+        </section>
+      </section>
+
+      <section class="app-page" id="page-progress" data-view="progress">
+        <div class="page-intro"><p class="eyebrow">NOTICE YOUR GROWTH</p><h2>My progress</h2><p>Every small win is worth celebrating.</p></div>
+        <section class="panel progress-panel" id="progress">
+          <div class="panel-heading"><div><span class="panel-icon sage-text">↗</span><div><h3>Your little wins</h3><p>A look at this week's consistency.</p></div></div></div>
+          <div class="week-chart" id="week-chart"></div>
+          <div class="week-caption"><span>WEEKLY HABIT CHECK-INS</span><strong id="week-total">0 completed</strong></div><div class="analytics-grid" id="analytics-grid"></div><section class="analytics-panel"><h3>Last 7 days</h3><div id="analytics-bars" class="analytics-bars"></div></section>
+          <div class="encouragement"><span>✿</span><p>“You are allowed to be both a work in progress and proud of yourself.”</p></div>
+        </section>
+      </section>
+      <section class="app-page" id="page-settings" data-view="settings">
+        <div class="page-intro"><p class="eyebrow">MAKE IT YOURS</p><h2>Profile & settings</h2><p>Personalise your Planora workspace.</p></div>
+        <section class="panel settings-panel"><div class="panel-heading"><div><span class="panel-icon">✿</span><div><h3>Your profile</h3><p>Your name appears in your welcome greeting.</p></div></div></div>
+          <form id="profile-form" class="settings-form"><label for="profile-name">Your name</label><input id="profile-name" maxlength="35" placeholder="Enter your name"><label for="profile-focus">Main focus this season</label><input id="profile-focus" maxlength="60" placeholder="e.g. Study, fitness, personal growth"><button class="add-task-btn">Save profile</button></form>
+        </section>
+        <section class="panel settings-panel"><div class="panel-heading"><div><span class="panel-icon">☼</span><div><h3>Appearance</h3><p>Choose the look that feels right.</p></div></div></div><div class="setting-row"><div><strong>Dark mode</strong><p>Switch between light and dark workspace.</p></div><label class="switch"><input type="checkbox" id="theme-toggle"><span></span></label></div></section>
+        <section class="panel settings-panel"><div class="panel-heading"><div><span class="panel-icon">☁</span><div><h3>Cloud account</h3><p id="account-email">Signed in</p></div></div></div><p class="cloud-help">Your planner is private to your account and syncs across devices when online.</p><button type="button" class="secondary-btn" id="export-data">Export planner backup</button> <button type="button" class="secondary-btn" id="import-data">Restore from JSON backup</button><input type="file" id="restore-file" accept="application/json,.json" hidden><div id="migration-panel" class="migration-panel" hidden><strong>Local planner data found</strong><p>Your existing browser data has not been changed. Back it up, then migrate it only if your cloud account is empty.</p><button type="button" class="secondary-btn" id="migration-export">Download backup first</button><button type="button" class="primary-btn" id="migrate-data">Migrate local data to cloud</button><button type="button" class="secondary-btn" id="use-cloud-data">Use cloud data instead</button></div></section>
+      </section>
+      <footer>PLAN A LITTLE. GROW A LOT. <span>♡</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
